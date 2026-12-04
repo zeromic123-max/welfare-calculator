@@ -1,0 +1,1486 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>2026 정부지원금 자가진단 및 계산기 | 우리집 복지혜택 찾기</title>
+
+<meta name="description" content="에너지바우처, 기초연금, 근로장려금, 자녀장려금, 출산지원금, 부모급여 등 정부지원금 12종의 자격과 지원액을 확인하세요.">
+
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#176d52">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="우리집 복지혜택 찾기">
+<meta property="og:description" content="정부지원금 12종 무료 자가진단 및 계산기">
+
+<style>
+:root {
+  --primary: #176d52;
+  --dark: #104b3b;
+  --light: #edf6f0;
+  --bg: #f4f7f6;
+  --text: #20352c;
+  --muted: #667970;
+  --border: #dce6e0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button, a, input, select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible, a:focus-visible,
+input:focus-visible, select:focus-visible {
+  outline: 3px solid #e5a527;
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+a {
+  color: var(--primary);
+}
+
+header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  max-width: 1120px;
+  margin: auto;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.year {
+  background: var(--light);
+  color: var(--primary);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 24px;
+}
+
+.hero {
+  padding: 44px 32px;
+  background: linear-gradient(120deg,#104b3b,#27866a);
+  color: white;
+  border-radius: 23px;
+  margin-bottom: 26px;
+}
+
+.hero-tag {
+  display: inline-block;
+  border: 1px solid #ffffff60;
+  border-radius: 30px;
+  padding: 6px 13px;
+  font-size: 13px;
+  background: #ffffff18;
+}
+
+.hero h1 {
+  font-size: clamp(27px, 4vw, 42px);
+  line-height: 1.4;
+  margin: 14px 0;
+}
+
+.hero p {
+  margin: 8px 0;
+  color: #edf8f3;
+}
+
+.trust {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.search {
+  width: 100%;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 17px;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0 26px;
+}
+
+.filter {
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--muted);
+  border-radius: 30px;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+
+.filter.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.section-title {
+  font-size: 24px;
+  margin: 25px 0 8px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin: 4px 0 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 15px;
+}
+
+.tile {
+  min-height: 170px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 20px;
+  text-align: left;
+  color: var(--text);
+  cursor: pointer;
+  transition: transform .15s, border-color .15s;
+}
+
+.tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+
+.tile-icon {
+  display: block;
+  font-size: 33px;
+  margin-bottom: 10px;
+}
+
+.tile strong {
+  display: block;
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+.tile small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.tile-type {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 11px;
+  background: var(--light);
+  color: var(--primary);
+  border-radius: 20px;
+  padding: 4px 9px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 25px;
+  margin: 18px 0;
+}
+
+.panel h2 {
+  margin-top: 0;
+  font-size: 25px;
+}
+
+.panel h3 {
+  margin-top: 0;
+}
+
+#detail {
+  max-width: 720px;
+  margin: auto;
+}
+
+label {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 21px 0 8px;
+}
+
+select,
+input[type=number] {
+  width: 100%;
+  min-height: 49px;
+  border: 1px solid #bdccc4;
+  border-radius: 10px;
+  padding: 13px;
+  background: white;
+  color: var(--text);
+  font-size: 17px;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-weight: 400;
+  margin: 8px 0;
+  cursor: pointer;
+}
+
+.check input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary);
+}
+
+.help {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin-top: 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.btn:hover {
+  opacity: .9;
+}
+
+.secondary {
+  background: var(--light);
+  color: var(--primary);
+}
+
+.back {
+  background: none;
+  border: none;
+  padding: 10px 0;
+  color: var(--primary);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.result {
+  border-radius: 14px;
+  background: var(--light);
+  padding: 23px;
+  margin: 22px 0;
+}
+
+.result strong {
+  font-size: 19px;
+}
+
+.amount {
+  font-size: clamp(28px,5vw,38px);
+  font-weight: 850;
+  color: var(--primary);
+  margin: 9px 0;
+}
+
+.notice {
+  padding: 15px;
+  margin: 17px 0;
+  border-radius: 10px;
+  background: #fff7e7;
+  color: #795722;
+  font-size: 14px;
+}
+
+.info {
+  background: #f4f7f6;
+  padding: 17px;
+  border-radius: 10px;
+  margin: 17px 0;
+}
+
+.link-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+}
+
+footer {
+  background: white;
+  margin-top: 30px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer-inner {
+  max-width: 1120px;
+  padding: 28px 24px;
+  margin: auto;
+}
+
+footer strong {
+  color: var(--primary);
+  font-size: 17px;
+}
+
+@media(max-width:850px) {
+  .grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+
+@media(max-width:600px) {
+  main {
+    padding: 14px;
+  }
+
+  .nav {
+    padding: 15px;
+  }
+
+  .brand {
+    font-size: 18px;
+  }
+
+  .hero {
+    padding: 27px 20px;
+    border-radius: 17px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+  }
+
+  .tile {
+    padding: 15px 12px;
+    min-height: 160px;
+  }
+
+  .tile strong {
+    font-size: 17px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .section-title {
+    font-size: 22px;
+  }
+
+  .link-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .tile {
+    transition: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="brand" href="./">
+      🏠 우리집 복지혜택
+    </a>
+    <span class="year">2026 기준</span>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <span class="hero-tag">
+    정부지원금 무료 모의진단
+  </span>
+
+  <h1>
+    우리 가족이 받을 수 있는<br>
+    정부지원금은 얼마일까요?
+  </h1>
+
+  <p>나에게 맞는 복지혜택과 지원금을 확인하세요.</p>
+
+  <div class="trust">
+    ✓ 회원가입 없음<br>
+    ✓ 간편 자가진단 및 계산<br>
+    ✓ 정부 공식 신청 안내
+  </div>
+</section>
+
+<section id="home">
+
+  <input
+    type="search"
+    class="search"
+    id="search"
+    aria-label="정부지원금 검색"
+    placeholder="지원금 검색 (예: 난방비, 출산, 연금)"
+  >
+
+  <div class="filters" id="filters">
+    <button class="filter active"
+      data-category="all">전체</button>
+
+    <button class="filter"
+      data-category="senior">시니어</button>
+
+    <button class="filter"
+      data-category="family">임신·출산·육아</button>
+
+    <button class="filter"
+      data-category="income">저소득·생활</button>
+
+    <button class="filter"
+      data-category="job">취업·실업</button>
+  </div>
+
+  <h2 class="section-title">
+    정부지원금 자가진단 및 계산기
+  </h2>
+
+  <p class="subtitle">
+    원하는 복지서비스를 선택하세요.
+  </p>
+
+  <div class="grid" id="menu"></div>
+
+  <section class="panel">
+    <h2>나에게 맞는 복지 더 찾기</h2>
+
+    <p>
+      중앙정부 및 지방자치단체의
+      다양한 복지서비스를 확인하세요.
+    </p>
+
+    <div class="link-grid">
+      <a class="btn"
+        href="https://www.bokjiro.go.kr"
+        target="_blank" rel="noopener noreferrer">
+        복지로 바로가기 ↗
+      </a>
+
+      <a class="btn secondary"
+        href="https://www.gov.kr"
+        target="_blank" rel="noopener noreferrer">
+        정부24 보조금24 ↗
+      </a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>정부지원금 이용 안내</h2>
+
+    <p>
+      본 홈페이지는 복지제도에 대한
+      기본적인 지원 요건과 지원 금액을
+      확인할 수 있는 비공식 서비스입니다.
+    </p>
+
+    <p>
+      자가진단 결과가 실제 수급 자격을
+      보장하지 않으며, 세부 조건은 담당 기관의
+      심사 결과에 따라 달라집니다.
+    </p>
+  </section>
+
+</section>
+
+<section id="detail" hidden></section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <strong>우리집 복지혜택 찾기</strong>
+
+    <p>정부지원금 통합 자가진단 및 계산기</p>
+
+    <p>정책 기준 확인일: 2026년 12월 5일</p>
+
+    <p>
+      본 사이트는 정부기관이 운영하는
+      공식 홈페이지가 아닙니다.
+    </p>
+
+    <p>
+      계산 기능은 입력값을 별도로 저장하거나
+      서버에 전송하지 않습니다.
+      호스팅 서비스의 접속 로그 및 외부 사이트의
+      개인정보 처리방침은 별도로 적용될 수 있습니다.
+    </p>
+
+    <p>
+      공식 자료:
+      <a href="https://www.energyv.or.kr/info/support_info.do">에너지바우처</a> ·
+      <a href="https://basicpension.mohw.go.kr">기초연금</a> ·
+      <a href="https://www.nts.go.kr">국세청</a> ·
+      <a href="https://www.mohw.go.kr">보건복지부</a> ·
+      <a href="https://www.bokjiro.go.kr">복지로</a>
+    </p>
+
+    <p>Copyright © 우리집 복지혜택 찾기</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const won = n =>
+  Math.floor(n).toLocaleString("ko-KR") + "원";
+
+/* =================================
+   연도별 지원금 기준 관리
+   정책 변경 시 아래 값을 수정하세요.
+================================= */
+
+const POLICY = {
+  energy: {
+    amounts: [295200,407500,532700,701300],
+    deadline: "2026년 12월 31일"
+  },
+
+  pension: {
+    limits: [2470000,3952000],
+    monthly: 349700
+  },
+
+  work: {
+    limits: [22000000,32000000,44000000],
+    maximum: [1650000,2850000,3300000],
+    assetLimit: 240000000,
+    reductionLimit: 170000000
+  },
+
+  child: {
+    incomeLimit: 70000000,
+    maximumPerChild: 1000000
+  },
+
+  birth: {
+    amounts: [2000000,3000000]
+  },
+
+  parent: {
+    amounts: [1000000,500000,0]
+  }
+};
+
+/* =================================
+   정부지원금 12종 서비스 목록
+================================= */
+
+const services = [
+  {
+    id:"energy",
+    icon:"🔥",
+    name:"에너지바우처",
+    desc:"난방비 지원 및 잔액 계산",
+    category:"senior family income",
+    type:"자가진단·계산기",
+    internal:true,
+    url:"https://www.energyv.or.kr/info/support_info.do"
+  },
+  {
+    id:"pension",
+    icon:"👴",
+    name:"기초연금",
+    desc:"65세 이상 소득 기준 확인",
+    category:"senior income",
+    type:"자가진단",
+    internal:true,
+    url:"https://basicpension.mohw.go.kr"
+  },
+  {
+    id:"work",
+    icon:"💰",
+    name:"근로장려금",
+    desc:"가구별 소득·재산 기준",
+    category:"income job",
+    type:"자가진단·최대 한도",
+    internal:true,
+    url:"https://www.hometax.go.kr"
+  },
+  {
+    id:"child",
+    icon:"👨‍👩‍👧‍👦",
+    name:"자녀장려금",
+    desc:"저소득 가정 자녀 양육 지원",
+    category:"family income",
+    type:"자가진단·최대 한도",
+    internal:true,
+    url:"https://www.hometax.go.kr"
+  },
+  {
+    id:"birth",
+    icon:"👶",
+    name:"첫만남이용권",
+    desc:"첫째·둘째 출산지원금",
+    category:"family",
+    type:"지원액 계산",
+    internal:true,
+    url:"https://www.mohw.go.kr/menu.es?mid=a10711020100"
+  },
+  {
+    id:"parent",
+    icon:"🍼",
+    name:"부모급여",
+    desc:"아동 월령별 양육 지원",
+    category:"family",
+    type:"지원액 계산",
+    internal:true,
+    url:"https://www.mohw.go.kr/menu.es?mid=a10711030600"
+  },
+  {
+    id:"house",
+    icon:"🏠",
+    name:"주거급여",
+    desc:"월세·임차료 지원",
+    category:"income",
+    type:"공식 서비스 안내",
+    internal:false,
+    url:"https://www.myhome.go.kr"
+  },
+  {
+    id:"job",
+    icon:"💼",
+    name:"실업급여",
+    desc:"구직급여 및 고용보험",
+    category:"job",
+    type:"공식 서비스 안내",
+    internal:false,
+    url:"https://www.work24.go.kr"
+  },
+  {
+    id:"living",
+    icon:"🪙",
+    name:"생계급여",
+    desc:"기초생활수급 생활비 지원",
+    category:"income",
+    type:"공식 서비스 안내",
+    internal:false,
+    url:"https://www.bokjiro.go.kr"
+  },
+  {
+    id:"pregnancy",
+    icon:"🤰",
+    name:"임산부 지원",
+    desc:"임신·출산 진료비 지원",
+    category:"family",
+    type:"공식 서비스 안내",
+    internal:false,
+    url:"https://www.nhis.or.kr"
+  },
+  {
+    id:"multi",
+    icon:"👪",
+    name:"다자녀 혜택",
+    desc:"다자녀 지원금 및 감면",
+    category:"family",
+    type:"공식 서비스 안내",
+    internal:false,
+    url:"https://www.gov.kr"
+  },
+  {
+    id:"youth",
+    icon:"🎓",
+    name:"청년지원금",
+    desc:"청년 취업·주거·생활 정책",
+    category:"job income",
+    type:"공식 서비스 안내",
+    internal:false,
+    url:"https://www.youthcenter.go.kr"
+  }
+];
+
+let category = "all";
+let current = "";
+
+const label = (id,text) =>
+  `<label for="${id}">${text}</label>`;
+
+const select = (id,items) =>
+  `<select id="${id}">
+   ${items.map((item,i)=>
+      `<option value="${i}">${item}</option>`
+    ).join("")}
+   </select>`;
+
+const number = id =>
+  `<input id="${id}" type="number"
+    min="0" step="1" inputmode="numeric"
+    placeholder="숫자 입력">`;
+
+const val = id => Number($(id).value);
+
+const valid = id =>
+  $(id).value !== "" &&
+  Number.isSafeInteger(val(id)) &&
+  val(id) >= 0;
+
+/* =================================
+   검색 및 카테고리 필터
+================================= */
+
+function renderMenu() {
+  const q = $("search").value.trim().toLowerCase();
+
+  const found = services.filter(s =>
+    (category === "all" ||
+      s.category.split(" ").includes(category)) &&
+    (s.name + " " + s.desc).toLowerCase().includes(q)
+  );
+
+  $("menu").innerHTML = found.map(s => `
+    <button class="tile" data-service="${s.id}">
+      <span class="tile-icon">${s.icon}</span>
+      <strong>${s.name}</strong>
+      <small>${s.desc}</small>
+      <span class="tile-type">${s.type}</span>
+    </button>
+  `).join("") || "<p>검색 결과가 없습니다.</p>";
+
+  $("menu").querySelectorAll("button")
+    .forEach(button => {
+      button.onclick = () =>
+        openService(button.dataset.service);
+    });
+}
+
+$("search").addEventListener("input", renderMenu);
+
+$("filters").querySelectorAll("button")
+  .forEach(button => {
+    button.onclick = () => {
+      category = button.dataset.category;
+
+      $("filters").querySelectorAll("button")
+        .forEach(b => {
+          b.classList.toggle("active", b === button);
+          b.setAttribute(
+            "aria-pressed",
+            String(b === button)
+          );
+        });
+
+      renderMenu();
+    };
+  });
+
+/* =================================
+   홈페이지 및 개별 서비스 이동
+================================= */
+
+function goHome(updateHistory = true) {
+  current = "";
+
+  $("home").hidden = false;
+  $("detail").hidden = true;
+  $("detail").innerHTML = "";
+
+  if(updateHistory) {
+    const url = new URL(location.href);
+    url.searchParams.delete("service");
+    history.pushState({}, "", url);
+  }
+
+  document.title =
+    "2026 정부지원금 자가진단 및 계산기 | 우리집 복지혜택";
+
+  window.scrollTo(0,0);
+}
+
+function openService(id, updateHistory = true) {
+  const service = services.find(s => s.id === id);
+
+  if(!service) return goHome(false);
+
+  current = id;
+
+  $("home").hidden = true;
+  $("detail").hidden = false;
+
+  if(updateHistory) {
+    const url = new URL(location.href);
+    url.searchParams.set("service",id);
+    history.pushState({}, "", url);
+  }
+
+  document.title =
+    service.name + " 자가진단 | 우리집 복지혜택";
+
+  let fields = "";
+
+/* =================================
+   에너지바우처 자가진단
+================================= */
+
+  if(id === "energy") {
+
+    fields =
+      `<div class="info">
+      일반 에너지바우처의 기본 소득 및
+      세대원 조건을 확인합니다.
+      </div>` +
+
+      label("income","STEP 1. 기초생활수급 가구인가요?") +
+
+      select("income",[
+        "잘 모르겠어요",
+        "예 (생계·의료·주거·교육급여)",
+        "아니요"
+      ]) +
+
+      "<label>STEP 2. 해당하는 세대원 조건을 선택하세요.</label>" +
+
+      [
+        "65세 이상 노인 (출생일 기준 충족)",
+        "임산부 또는 분만 후 6개월 미만",
+        "부모와 19세 미만 자녀 2명 이상 동일 세대",
+        "7세 이하 미취학 아동 (출생일 기준 충족)",
+        "등록 장애인",
+        "지정 중증·희귀·중증난치질환자",
+        "지원 대상 한부모가족·소년소녀가정"
+      ].map(text => `
+        <label class="check">
+          <input type="checkbox" class="condition">
+          <span>${text}</span>
+        </label>
+      `).join("") +
+
+      label("facility","STEP 3. 세대원 전원이 보장시설 수급자인가요?") +
+
+      select("facility",[
+        "잘 모르겠어요",
+        "아니요",
+        "예"
+      ]) +
+
+      label("overlap","STEP 4. 다른 중복 제한 동절기 지원 여부") +
+
+      select("overlap",[
+        "잘 모르겠어요",
+        "받지 않음",
+        "받음"
+      ]) +
+
+      label("people","STEP 5. 세대원 수") +
+
+      select("people",[
+        "1인 가구",
+        "2인 가구",
+        "3인 가구",
+        "4인 이상 가구"
+      ]) +
+
+      label("used","STEP 6. 이미 사용한 지원금 (원)") +
+
+      `<input type="number" id="used"
+        min="0" step="1" value="0"
+        inputmode="numeric">` +
+
+      `<div class="info">
+      신청 마감: ${POLICY.energy.deadline}<br>
+      상담센터: <a href="tel:16003190">1600-3190</a>
+      </div>`;
+  }
+
+/* =================================
+   기초연금 자가진단
+================================= */
+
+  if(id === "pension") {
+
+    fields =
+      label("age","만 65세 이상인가요?") +
+
+      select("age",[
+        "잘 모르겠어요","예","아니요"
+      ]) +
+
+      label("family","배우자 유무") +
+
+      select("family",[
+        "배우자 없음",
+        "배우자 있음"
+      ]) +
+
+      label("income","월 소득인정액 (원)") +
+
+      number("income") +
+
+      `<span class="help">
+      월급이 아닌 소득평가액과 재산의
+      소득환산액 등을 합한 공식 소득인정액입니다.
+      </span>` +
+
+      label("other","국적·국내 거주·직역연금 등 기타 요건") +
+
+      select("other",[
+        "아직 확인하지 않음",
+        "충족하는 것으로 확인"
+      ]) +
+
+      `<div class="info">
+        단독가구 선정기준액: 247만 원<br>
+        부부가구 선정기준액: 395만 2,000원
+      </div>`;
+  }
+
+/* =================================
+   근로장려금 및 자녀장려금
+================================= */
+
+  if(id === "work" || id === "child") {
+
+    fields =
+      `<div class="notice">
+      2025년 귀속분 기준입니다.
+      기한 후 신청은 2026년 12월 1일 종료되었습니다.
+      아래 계산은 해당 귀속연도의 참고용입니다.
+      </div>` +
+
+      label("income","2025년 부부합산 연간 총소득 (원)") +
+
+      number("income") +
+
+      label("asset","2025년 6월 1일 기준 가구원 재산합계 (원)") +
+
+      number("asset") +
+
+      `<span class="help">
+      재산 합계액에서 부채는 차감하지 않습니다.
+      </span>`;
+
+    if(id === "work") {
+
+      fields +=
+        label("family","가구 유형") +
+
+        select("family",[
+          "단독가구",
+          "홑벌이가구",
+          "맞벌이가구"
+        ]);
+
+    } else {
+
+      fields +=
+        label("kids","지급 요건을 충족하는 18세 미만 부양자녀 수") +
+
+        number("kids");
+    }
+
+    fields +=
+      label("earn","근로·사업·종교인 소득이 있나요?") +
+
+      select("earn",[
+        "잘 모르겠어요","예","아니요"
+      ]) +
+
+      `<p class="help">
+      실제 지급액은 총급여액 등과 가구 유형,
+      재산 감액 및 기타 제외 조건을 반영해
+      국세청에서 산정합니다.
+      </p>`;
+  }
+
+/* =================================
+   첫만남이용권 계산
+================================= */
+
+  if(id === "birth") {
+
+    fields =
+      label("order","출생 순서") +
+
+      select("order",[
+        "첫째 자녀",
+        "둘째 이상 자녀"
+      ]) +
+
+      `<div class="info">
+      출생신고 등 지급 요건을 충족하는
+      아동 1명 기준의 이용권입니다.
+      </div>`;
+  }
+
+/* =================================
+   부모급여 계산
+================================= */
+
+  if(id === "parent") {
+
+    fields =
+      label("age","아동 월령") +
+
+      select("age",[
+        "0~11개월",
+        "12~23개월",
+        "24개월 이상"
+      ]) +
+
+      label("care","양육 방식") +
+
+      select("care",[
+        "가정양육",
+        "어린이집·종일제 돌봄 이용"
+      ]) +
+
+      `<div class="info">
+      어린이집과 종일제 돌봄 이용 시
+      보육료 및 이용권 지원 등에 따라
+      실제 현금 지급액은 달라질 수 있습니다.
+      </div>`;
+  }
+
+/* =================================
+   나머지 6개 공식 서비스 안내
+================================= */
+
+  const info = {
+
+    house: {
+      title:"주거급여 지원 안내",
+      text:"가구원 수, 소득인정액, 거주 지역 및 실제 임차료에 따라 지원 금액이 달라집니다.",
+      extra:"마이홈에서 주거복지 자가진단과 주거급여 정보를 확인하세요."
+    },
+
+    job: {
+      title:"실업급여 지원 안내",
+      text:"고용보험 가입 기간, 퇴직 사유, 평균임금, 연령 등에 따라 수급 자격과 구직급여액을 산정합니다.",
+      extra:"고용24에서 실업급여 모의계산 및 수급 자격을 확인하세요."
+    },
+
+    living: {
+      title:"생계급여 지원 안내",
+      text:"가구별 소득인정액과 생계급여 선정기준을 토대로 지원 여부 및 금액을 결정합니다.",
+      extra:"복지로 모의계산과 행정복지센터에서 확인하세요."
+    },
+
+    pregnancy: {
+      title:"임산부 지원 안내",
+      text:"임신·출산 진료비, 국민행복카드 등 임산부 대상 복지제도를 확인할 수 있습니다.",
+      extra:"국민건강보험공단의 공식 임신·출산 진료비 지원 안내를 이용하세요."
+    },
+
+    multi: {
+      title:"다자녀 혜택 안내",
+      text:"자녀 수와 연령, 거주 지역에 따라 전기요금 감면, 교통, 교육, 주거 및 기타 다자녀 혜택이 달라집니다.",
+      extra:"정부24와 거주지 지방자치단체의 공식 지원사업을 확인하세요."
+    },
+
+    youth: {
+      title:"청년지원금 안내",
+      text:"청년 취업, 주거, 교육 및 자산형성 지원사업은 연령과 소득, 거주지 등의 기준이 서로 다릅니다.",
+      extra:"온통청년에서 본인에게 맞는 청년정책을 검색하세요."
+    }
+  };
+
+  if(!service.internal) {
+
+    const item = info[id];
+
+    fields = `
+      <div class="info">
+        <h3>${item.title}</h3>
+        <p>${item.text}</p>
+        <p>${item.extra}</p>
+      </div>
+
+      <p class="help">
+      이 서비스는 자체 계산 기능 대신
+      정확한 자격 확인을 위한 공식 사이트를 안내합니다.
+      </p>
+    `;
+  }
+
+/* =================================
+   서비스 화면 출력
+================================= */
+
+  $("detail").innerHTML = `
+
+    <button class="back" id="back">
+      ← 전체 서비스 돌아가기
+    </button>
+
+    <div class="panel">
+
+      <h2>${service.icon} ${service.name}</h2>
+
+      <p class="subtitle">${service.desc}</p>
+
+      ${fields}
+
+      ${service.internal ? `
+
+        <button class="btn" id="calculate">
+          결과 확인하기
+        </button>
+
+        <div id="result" aria-live="polite"></div>
+
+        <button class="btn secondary" id="reset">
+          다시 진단하기
+        </button>
+
+      ` : ""}
+
+      <a class="btn secondary"
+        href="${service.url}"
+        target="_blank"
+        rel="noopener noreferrer">
+        공식 홈페이지 바로가기 ↗
+      </a>
+
+      <a class="btn secondary"
+        href="https://www.bokjiro.go.kr"
+        target="_blank"
+        rel="noopener noreferrer">
+        복지로 지원사업 확인 ↗
+      </a>
+
+    </div>
+  `;
+
+  $("back").onclick = () => goHome();
+
+  if(service.internal) {
+
+    $("calculate").onclick = () => calculate(id);
+
+    $("reset").onclick = () =>
+      openService(id,false);
+
+    $("detail").querySelectorAll("input,select")
+      .forEach(input => {
+        input.addEventListener("input", () => {
+          $("result").innerHTML = "";
+        });
+      });
+  }
+
+  window.scrollTo(0,0);
+}
+
+/* =================================
+   자가진단 및 지원금 계산 함수
+================================= */
+
+function calculate(id) {
+
+  let message = "";
+  let amount = null;
+  let description = "";
+  let note = "";
+
+/* 에너지바우처 */
+
+  if(id === "energy") {
+
+    if(!valid("used")) {
+
+      message = "사용 금액을 정확히 입력하세요.";
+
+    } else if(
+      val("income") === 2 ||
+      val("facility") === 2
+    ) {
+
+      message = "일반 에너지바우처 기본 요건 미충족";
+
+    } else if(
+      val("income") === 0 ||
+      val("facility") === 0 ||
+      !document.querySelector(".condition:checked") ||
+      val("overlap") === 0
+    ) {
+
+      message = "추가 자격 확인이 필요합니다.";
+
+    } else if(val("overlap") === 2) {
+
+      message = "동절기 중복 지원 제한 확인이 필요합니다.";
+
+      note = "하절기 전용 지원 등 별도 조건은 행정복지센터에 문의하세요.";
+
+    } else {
+
+      const total =
+        POLICY.energy.amounts[val("people")];
+
+      message = "기본 지원 요건을 충족할 가능성이 있습니다.";
+
+      amount = Math.max(0,total - val("used"));
+
+      description = "일반 에너지바우처 예상 잔액";
+
+      note = "가구별 전체 지원금: " + won(total);
+    }
+  }
+
+/* 기초연금 */
+
+  if(id === "pension") {
+
+    const limit =
+      POLICY.pension.limits[val("family")];
+
+    if(!valid("income")) {
+
+      message = "월 소득인정액을 입력하세요.";
+
+    } else if(
+      val("age") === 2 ||
+      val("income") > limit
+    ) {
+
+      message = "입력한 연령 또는 소득 기준 미충족";
+
+    } else if(
+      val("age") === 0 ||
+      val("other") === 0
+    ) {
+
+      message = "기타 수급 요건 확인이 필요합니다.";
+
+    } else {
+
+      message = "기본 연령·소득 기준 충족 가능";
+
+      amount = POLICY.pension.monthly;
+
+      description = "1인당 월 기준연금액";
+
+      note = "부부감액, 국민연금 연계감액 등에 따라 실제 지급액은 달라질 수 있습니다.";
+    }
+  }
+
+/* 근로장려금 및 자녀장려금 */
+
+  if(id === "work" || id === "child") {
+
+    const work = id === "work";
+
+    if(
+      !valid("income") ||
+      !valid("asset") ||
+      (!work && !valid("kids"))
+    ) {
+
+      message = "금액 및 자녀 수를 정확히 입력하세요.";
+
+    } else {
+
+      const limit = work
+        ? POLICY.work.limits[val("family")]
+        : POLICY.child.incomeLimit;
+
+      if(
+        val("income") >= limit ||
+        val("asset") >= POLICY.work.assetLimit ||
+        val("earn") === 2 ||
+        (!work && val("kids") === 0)
+      ) {
+
+        message = "입력한 기본 요건을 충족하지 않습니다.";
+
+      } else if(val("earn") === 0) {
+
+        message = "소득 종류를 추가 확인하세요.";
+
+      } else {
+
+        message = "기본 소득·재산 기준 충족 가능";
+
+        amount = work
+          ? POLICY.work.maximum[val("family")]
+          : val("kids") * POLICY.child.maximumPerChild;
+
+        if(val("asset") >= POLICY.work.reductionLimit) {
+
+          amount *= 0.5;
+
+          note = "재산 요건에 따른 50% 감액을 반영했습니다.";
+        }
+
+        description = "재산 감액 반영 최대 지원 한도";
+
+        note += " 실제 지급액이나 신규 신청 가능 여부를 의미하지 않습니다.";
+      }
+    }
+  }
+
+/* 첫만남이용권 */
+
+  if(id === "birth") {
+
+    message = "출생 순서별 기본 지원 기준";
+
+    amount = POLICY.birth.amounts[val("order")];
+
+    description = "아동 1명당 일회성 이용권";
+  }
+
+/* 부모급여 */
+
+  if(id === "parent") {
+
+    message = "아동 월령별 기본 지원 기준";
+
+    amount = POLICY.parent.amounts[val("age")];
+
+    description = "월 기본 지원액";
+
+    if(val("care") === 1) {
+
+      description += " (보육료 등 차감 전)";
+
+      note = "실제 현금 지급액은 돌봄 이용 형태에 따라 달라집니다.";
+    }
+  }
+
+/* 계산 결과 출력 */
+
+  $("result").innerHTML = `
+
+    <div class="result">
+
+      <strong>${message}</strong>
+
+      ${amount !== null ? `
+
+        <p>${description}</p>
+
+        <div class="amount">
+          ${won(amount)}
+        </div>
+
+      ` : ""}
+
+      ${note ? `<p>${note}</p>` : ""}
+
+      <p class="help">
+        본 결과는 참고용 모의진단입니다.
+        실제 지원 자격과 지급 금액은
+        담당 기관의 심사에 따라 결정됩니다.
+      </p>
+
+    </div>
+  `;
+
+  $("result").scrollIntoView({
+    behavior:"auto",
+    block:"nearest"
+  });
+}
+
+/* =================================
+   개별 주소 접속 및 뒤로가기 지원
+================================= */
+
+function loadRoute() {
+
+  const requested =
+    new URLSearchParams(location.search)
+      .get("service");
+
+  if(services.some(s => s.id === requested)) {
+
+    openService(requested,false);
+
+  } else {
+
+    goHome(false);
+  }
+}
+
+window.addEventListener("popstate",loadRoute);
+
+renderMenu();
+loadRoute();
+
+</script>
+
+</body>
+</html>
